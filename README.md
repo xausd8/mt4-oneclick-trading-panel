@@ -1,5 +1,7 @@
 # MT4 One-Click Trading Panel（MT4 一键下单交易面板）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 一个面向 MetaTrader 4（MT4，4 代外汇交易终端）的一键下单面板 EA（Expert Advisor，智能交易顾问/自动交易程序），使用 MQL4（MetaQuotes 4 代编程语言）编写，纯原生无 DLL（动态链接库）。界面按「定义 — 界面 — 控制 — 交易」分层，标题栏整条可拖动，布局随终端屏幕 DPI（每英寸点数）与基准字号联动缩放，参数自动保存到本地配置文件。
 
 ## 功能特性
@@ -30,6 +32,14 @@
 2. 在 MetaEditor（MT4 内置代码编辑器）中打开入口 `.mq4`，编译应通过。
 3. 把 EA 从导航器拖到任意图表，允许自动交易。
 4. 在面板上选择手数与止损止盈后即可一键下单；平仓、反手、锁仓等操作可在输入参数中开启确认弹窗。
+
+## 工程要点（Engineering Notes）
+
+- **纯原生 MQL4**：不调用外部 DLL，仅使用 MT4 内置对象与交易函数。
+- **编译状态**：MetaEditor 4 编译通过，`0 errors, 0 warnings`。
+- **分层架构**：定义（Defines）→ 界面（UI）→ 控制（Controller）→ 交易（Trade），界面层只产出命令，控制层统一分发，执行层负责下单与统计。
+- **编码规范**：源码统一 UTF-8 带 BOM；控件对象名采用前缀分层，键名与事件分发逐字一致。
+- **持久化**：手数、止损止盈、Magic、备注、挂单距离与面板位置写入本地 ini，重启后恢复。
 
 ## 风险声明
 
